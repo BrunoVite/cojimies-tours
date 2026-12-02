@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicios | Cojimíes Tours</title>
+  <meta name="description" content="Paseos, comida típica y hospedaje en Cojimíes, Manabí.">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/tema.js"></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/servicios.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido principal</a>
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="marca" href="index.html">Cojimíes Tours</a>
+      <button type="button" id="boton-tema" class="boton secundario" aria-pressed="false" hidden>Modo oscuro</button>
+      <button type="button" id="boton-menu" class="boton secundario" aria-expanded="false" aria-controls="menu" hidden>Menú</button>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html" aria-current="page">Servicios</a></li>
+          <li><a href="reservar.html">Reservar</a></li>
+          <li><a href="ingresar.html">Ingresar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="contenedor" tabindex="-1">
+    <h1>Servicios y precios</h1>
+    <div id="filtros" hidden>
+      <div class="campo">
+        <label for="buscar">Buscar un servicio</label>
+        <input type="search" id="buscar" autocomplete="off" aria-describedby="ayuda-buscar">
+        <p id="ayuda-buscar" class="ayuda">Por ejemplo: lancha, ceviche o cabaña.</p>
+      </div>
+      <div class="acciones" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="boton secundario" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="boton secundario" data-filtro="paseos" aria-pressed="false">Paseos</button>
+        <button type="button" class="boton secundario" data-filtro="comida" aria-pressed="false">Comida</button>
+        <button type="button" class="boton secundario" data-filtro="hospedaje" aria-pressed="false">Hospedaje</button>
+      </div>
+      <p id="resultado" role="status"></p>
+    </div>
+    <section id="paseos" class="categoria" aria-labelledby="t-paseos">
+      <h2 id="t-paseos">Paseos</h2>
+      <img class="franja" src="img/lanchas.webp" alt="Ilustración de una lancha con cinco pasajeros en el mar">
+      <ul class="rejilla">
+        <li class="tarjeta servicio">
+          <h3>Paseo en lancha</h3>
+          <p>Vamos a la Isla del Amor y regresamos.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$15</p>
+          <a class="boton" href="reservar.html?servicio=lancha">Reservar: paseo en lancha</a>
+        </li>
+        <li class="tarjeta servicio">
+          <h3>Ver ballenas</h3>
+          <p>Solo de junio a septiembre.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$25</p>
+          <a class="boton" href="reservar.html?servicio=ballenas">Reservar: ver ballenas</a>
+        </li>
+        <li class="tarjeta servicio">
+          <h3>Caminata por manglares</h3>
+          <p>Recorrido con guía por el manglar.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$10</p>
+          <a class="boton" href="reservar.html?servicio=manglares">Reservar: caminata por manglares</a>
+        </li>
+        <li class="tarjeta servicio">
+          <h3>Clase de surf</h3>
+          <p>Una hora, con tabla incluida.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$20</p>
+          <a class="boton" href="reservar.html?servicio=surf">Reservar: clase de surf</a>
+        </li>
+        <li class="tarjeta servicio">
+          <h3>Salida de pesca</h3>
+          <p>Con pescadores del pueblo.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$18</p>
+          <a class="boton" href="reservar.html?servicio=pesca">Reservar: salida de pesca</a>
+        </li>
+      </ul>
+    </section>
+    <section id="comida" class="categoria" aria-labelledby="t-comida">
+      <h2 id="t-comida">Comida</h2>
+      <img class="franja" src="img/sombrillas.webp" alt="Ilustración de una sombrilla y dos sillas en la playa">
+      <ul class="rejilla">
+        <li class="tarjeta servicio">
+          <h3>Ceviche</h3>
+          <p>De camarón o de pescado.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$7</p>
+          <p class="nota">Se pide directamente en el local.</p>
+        </li>
+        <li class="tarjeta servicio">
+          <h3>Encocado</h3>
+          <p>Pescado en salsa de coco con arroz.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$9</p>
+          <p class="nota">Se pide directamente en el local.</p>
+        </li>
+        <li class="tarjeta servicio">
+          <h3>Viche</h3>
+          <p>Sopa de maní con mariscos.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$8</p>
+          <p class="nota">Se pide directamente en el local.</p>
+        </li>
+        <li class="tarjeta servicio">
+          <h3>Patacones</h3>
+          <p>Con queso o con huevo.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$4</p>
+          <p class="nota">Se pide directamente en el local.</p>
+        </li>
+        <li class="tarjeta servicio">
+          <h3>Cocadas</h3>
+          <p>Dulce de coco hecho en casa.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$1</p>
+          <p class="nota">Se pide directamente en el local.</p>
+        </li>
+      </ul>
+    </section>
+    <section id="hospedaje" class="categoria" aria-labelledby="t-hospedaje">
+      <h2 id="t-hospedaje">Hospedaje</h2>
+      <img class="franja" src="img/palmeras.webp" alt="Palmeras junto a la playa">
+      <ul class="rejilla">
+        <li class="tarjeta servicio">
+          <h3>Cabaña</h3>
+          <p>Para 4 personas, frente al mar. Precio por noche.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$45</p>
+          <a class="boton" href="reservar.html?servicio=cabana">Reservar: cabaña</a>
+        </li>
+        <li class="tarjeta servicio">
+          <h3>Habitación</h3>
+          <p>Cama doble y baño propio. Precio por noche.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$25</p>
+          <a class="boton" href="reservar.html?servicio=habitacion">Reservar: habitación</a>
+        </li>
+        <li class="tarjeta servicio">
+          <h3>Camping</h3>
+          <p>Puedes poner tu carpa en el patio. Precio por noche.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$8</p>
+          <a class="boton" href="reservar.html?servicio=camping">Reservar: camping</a>
+        </li>
+        <li class="tarjeta servicio">
+          <h3>Paquete familia</h3>
+          <p>2 noches con desayuno y paseo.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>$120</p>
+          <a class="boton" href="reservar.html?servicio=familia">Reservar: paquete familia</a>
+        </li>
+        <li class="tarjeta servicio">
+          <h3>Fogata</h3>
+          <p>En la noche hacemos fogata en la playa.</p>
+          <p class="precio"><span class="solo-lector">Precio: </span>Consultar</p>
+          <p class="nota">Se pide directamente en el local.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer class="pie">
+    <div class="contenedor">
+      <h2>¿Necesitas ayuda?</h2>
+      <ul>
+        <li>Teléfono: <a href="tel:+593990000000">099 000 0000</a></li>
+        <li>Correo: <a href="mailto:bvite7309@utm.edu.ec">bvite7309@utm.edu.ec</a></li>
+        <li>Dirección: Malecón de Cojimíes</li>
+      </ul>
+      <p>Prototipo académico de Interacción Humano-Computador, 2026. <a href="#contenido">Volver arriba</a></p>
+    </div>
+  </footer>
+</body>
+</html>

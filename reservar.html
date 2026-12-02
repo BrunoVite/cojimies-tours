@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar | Cojimíes Tours</title>
+  <meta name="description" content="Paseos, comida típica y hospedaje en Cojimíes, Manabí.">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/tema.js"></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/formularios.js" defer></script>
+  <script src="js/reservar.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido principal</a>
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="marca" href="index.html">Cojimíes Tours</a>
+      <button type="button" id="boton-tema" class="boton secundario" aria-pressed="false" hidden>Modo oscuro</button>
+      <button type="button" id="boton-menu" class="boton secundario" aria-expanded="false" aria-controls="menu" hidden>Menú</button>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="reservar.html" aria-current="page">Reservar</a></li>
+          <li><a href="ingresar.html">Ingresar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="contenedor" tabindex="-1">
+    <h1>Reservar una experiencia</h1>
+    <p>Los campos son obligatorios, salvo los que dicen «opcional». Este es un prototipo: no se envía ni se cobra nada.</p>
+    <noscript><p class="aviso">Activa JavaScript para usar el formulario o llámanos al 099 000 0000.</p></noscript>
+    <div id="resumen-errores" class="resumen" tabindex="-1" aria-labelledby="t-errores" hidden>
+      <h2 id="t-errores">Revisa estos datos</h2>
+      <ul></ul>
+    </div>
+    <form id="formulario" novalidate>
+      <div class="campo">
+        <label for="nombre">Nombre y apellido</label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+        <p id="error-nombre" class="error" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <p id="ayuda-correo" class="ayuda">Ejemplo: ana@correo.com</p>
+        <input type="email" id="correo" name="correo" autocomplete="email" required aria-describedby="ayuda-correo">
+        <p id="error-correo" class="error" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="telefono">Celular</label>
+        <p id="ayuda-telefono" class="ayuda">10 dígitos que empiecen con 09.</p>
+        <input type="tel" id="telefono" name="telefono" autocomplete="tel-national" inputmode="numeric" required aria-describedby="ayuda-telefono">
+        <p id="error-telefono" class="error" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="servicio">Servicio</label>
+        <select id="servicio" name="servicio" required><option value="">Elige un servicio</option><optgroup label="Paseos"><option value="lancha">Paseo en lancha ($15)</option><option value="ballenas">Ver ballenas ($25)</option><option value="manglares">Caminata por manglares ($10)</option><option value="surf">Clase de surf ($20)</option><option value="pesca">Salida de pesca ($18)</option></optgroup><optgroup label="Hospedaje"><option value="cabana">Cabaña ($45)</option><option value="habitacion">Habitación ($25)</option><option value="camping">Camping ($8)</option><option value="familia">Paquete familia ($120)</option></optgroup></select>
+        <p id="error-servicio" class="error" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <p id="ayuda-fecha" class="ayuda">Desde hoy en adelante. Las ballenas se ven de junio a septiembre.</p>
+        <input type="date" id="fecha" name="fecha" required aria-describedby="ayuda-fecha">
+        <p id="error-fecha" class="error" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="personas">Número de personas</label>
+        <p id="ayuda-personas" class="ayuda">De 1 a 10. La cabaña admite hasta 4.</p>
+        <input type="number" id="personas" name="personas" min="1" max="10" value="1" required aria-describedby="ayuda-personas">
+        <p id="error-personas" class="error" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="comentario">Comentario (opcional)</label>
+        <p id="ayuda-comentario" class="ayuda">Máximo 200 caracteres.</p>
+        <textarea id="comentario" name="comentario" rows="3" maxlength="200" aria-describedby="ayuda-comentario"></textarea>
+        <p id="error-comentario" class="error" hidden></p>
+      </div>
+      <div class="campo casilla">
+        <input type="checkbox" id="acepto" name="acepto" required>
+        <label for="acepto">Acepto que me contacten para confirmar la reserva</label>
+        <p id="error-acepto" class="error" hidden></p>
+      </div>
+      <button type="submit" class="boton">Revisar reserva</button>
+    </form>
+    <section id="revision" class="tarjeta" aria-labelledby="t-revision" hidden>
+      <h2 id="t-revision" tabindex="-1">Revisa tu reserva</h2>
+      <dl></dl>
+      <p class="acciones">
+        <button type="button" id="confirmar" class="boton">Confirmar reserva</button>
+        <button type="button" id="editar" class="boton secundario">Corregir datos</button>
+      </p>
+    </section>
+    <p id="exito" class="exito" role="status" tabindex="-1"></p>
+  </main>
+  <footer class="pie">
+    <div class="contenedor">
+      <h2>¿Necesitas ayuda?</h2>
+      <ul>
+        <li>Teléfono: <a href="tel:+593990000000">099 000 0000</a></li>
+        <li>Correo: <a href="mailto:bvite7309@utm.edu.ec">bvite7309@utm.edu.ec</a></li>
+        <li>Dirección: Malecón de Cojimíes</li>
+      </ul>
+      <p>Prototipo académico de Interacción Humano-Computador, 2026. <a href="#contenido">Volver arriba</a></p>
+    </div>
+  </footer>
+</body>
+</html>

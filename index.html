@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio | Cojimíes Tours</title>
+  <meta name="description" content="Paseos, comida típica y hospedaje en Cojimíes, Manabí.">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/tema.js"></script>
+  <script src="js/comun.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido principal</a>
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="marca" href="index.html">Cojimíes Tours</a>
+      <button type="button" id="boton-tema" class="boton secundario" aria-pressed="false" hidden>Modo oscuro</button>
+      <button type="button" id="boton-menu" class="boton secundario" aria-expanded="false" aria-controls="menu" hidden>Menú</button>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="reservar.html">Reservar</a></li>
+          <li><a href="ingresar.html">Ingresar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="contenedor" tabindex="-1">
+    <section class="portada" aria-labelledby="t-inicio">
+      <div>
+        <h1 id="t-inicio">Descubre la playa de Cojimíes</h1>
+        <p>Cojimíes es un pueblo de pescadores al norte de Manabí. Tiene playas largas, manglares y muy buena comida.</p>
+        <p class="acciones">
+          <a class="boton" href="reservar.html">Reservar una experiencia</a>
+          <a class="boton secundario" href="servicios.html">Ver servicios y precios</a>
+        </p>
+      </div>
+      <img src="img/letras.webp" width="860" height="403" alt="Letras grandes de colores que forman la palabra Cojimíes, en la playa">
+    </section>
+    <section aria-labelledby="t-destacados">
+      <h2 id="t-destacados">Qué puedes hacer</h2>
+      <ul class="rejilla">
+        <li class="tarjeta">
+          <img src="img/lanchas.webp" width="800" height="533" alt="Ilustración de una lancha con cinco pasajeros en el mar">
+          <h3>Paseos</h3>
+          <p>Lancha, manglares, surf y pesca con gente del pueblo.</p>
+          <a href="servicios.html#paseos">Conocer los paseos</a>
+        </li>
+        <li class="tarjeta">
+          <img src="img/sombrillas.webp" width="800" height="532" alt="Ilustración de una sombrilla y dos sillas en la playa">
+          <h3>Comida típica</h3>
+          <p>Ceviche, encocado, viche y cocadas hechas en casa.</p>
+          <a href="servicios.html#comida">Conocer la comida</a>
+        </li>
+        <li class="tarjeta">
+          <img src="img/palmeras.webp" width="540" height="360" alt="Palmeras junto a la playa">
+          <h3>Hospedaje</h3>
+          <p>Cabañas, habitaciones y espacio para acampar cerca del mar.</p>
+          <a href="servicios.html#hospedaje">Conocer el hospedaje</a>
+        </li>
+      </ul>
+    </section>
+    <section class="doble" aria-labelledby="t-nosotros">
+      <img src="img/atardecer.webp" width="860" height="484" alt="Atardecer anaranjado sobre la playa de Cojimíes">
+      <div>
+        <h2 id="t-nosotros">Nosotros</h2>
+        <p>Somos un grupo de personas de Cojimíes que trabajamos con turistas desde hace varios años. Hacemos paseos, vendemos comida típica y tenemos cabañas cerca del mar.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">
+    <div class="contenedor">
+      <h2>¿Necesitas ayuda?</h2>
+      <ul>
+        <li>Teléfono: <a href="tel:+593990000000">099 000 0000</a></li>
+        <li>Correo: <a href="mailto:bvite7309@utm.edu.ec">bvite7309@utm.edu.ec</a></li>
+        <li>Dirección: Malecón de Cojimíes</li>
+      </ul>
+      <p>Prototipo académico de Interacción Humano-Computador, 2026. <a href="#contenido">Volver arriba</a></p>
+    </div>
+  </footer>
+</body>
+</html>
