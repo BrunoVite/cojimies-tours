@@ -1,0 +1,96 @@
+/* Colores definidos como variables para cambiar entre modo claro y oscuro */
+:root {
+  color-scheme: light;
+  --fondo: #fdf6e3; --superficie: #ffffff; --texto: #1f2933; --suave: #46535f;
+  --primario: #0b5d75; --sobre-primario: #ffffff; --acento: #f4a340;
+  --borde: #5f6b76; --foco: #8a3b00; --error: #9b1c1c; --exito: #17602f; --fondo-aviso: #fdecec;
+}
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #101820; --superficie: #1b2733; --texto: #f1f5f9; --suave: #c3cfda;
+  --primario: #86d6ec; --sobre-primario: #08202a; --acento: #ffc06a;
+  --borde: #8fa3b5; --foco: #ffd166; --error: #ffb4ab; --exito: #8fe3a8; --fondo-aviso: #3a2022;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; font-size: 1.0625rem; line-height: 1.6; background: var(--fondo); color: var(--texto); }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); }
+h2 { font-size: 1.5rem; border-bottom: 4px solid var(--acento); padding-bottom: .25rem; }
+h3 { font-size: 1.2rem; margin: .5rem 0; }
+a { color: var(--primario); }
+img { display: block; max-width: 100%; height: auto; border-radius: .5rem; }
+.contenedor { width: min(68rem, 100% - 2rem); margin-inline: auto; }
+[hidden] { display: none !important; }
+
+/* Foco siempre visible al navegar con teclado */
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.saltar { position: absolute; left: .5rem; top: -5rem; background: var(--superficie); padding: .75rem 1rem; z-index: 10; }
+.saltar:focus { top: .5rem; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Encabezado y menú (no es fijo para que nunca tape el elemento enfocado) */
+.cabecera { background: var(--superficie); border-bottom: 4px solid var(--primario); }
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding-block: .75rem; }
+.marca { font-size: 1.4rem; font-weight: 700; margin-right: auto; text-decoration: none; min-height: 2.75rem; display: inline-flex; align-items: center; }
+nav ul { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+nav a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; font-weight: 600; border-radius: .4rem; }
+nav a[aria-current="page"] { background: var(--primario); color: var(--sobre-primario); text-decoration: none; }
+
+/* Botones: área mínima de 44 px */
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .5rem 1.1rem; font: inherit; font-weight: 600; text-decoration: none; text-align: center; cursor: pointer; background: var(--primario); color: var(--sobre-primario); border: 2px solid var(--primario); border-radius: .4rem; }
+.boton.secundario { background: var(--superficie); color: var(--primario); }
+.boton:hover { text-decoration: underline; }
+.boton[aria-pressed="true"] { background: var(--primario); color: var(--sobre-primario); }
+.boton[data-filtro][aria-pressed="true"]::before { content: "✓ " / ""; margin-right: .35rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Rejilla adaptable */
+.portada, .doble { display: grid; gap: 1.5rem; align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); margin-block: 1.5rem; }
+.rejilla { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); list-style: none; padding: 0; }
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: .6rem; padding: 1rem; }
+.tarjeta img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.tarjeta > a:not(.boton) { display: inline-block; padding-block: .5rem; font-weight: 600; }
+.servicio { display: flex; flex-direction: column; }
+.servicio p { margin: .25rem 0; }
+.servicio .boton, .nota { margin-top: auto; }
+.precio { font-size: 1.35rem; font-weight: 700; }
+.nota, .ayuda { color: var(--suave); font-size: .95rem; }
+.franja { width: 100%; height: 11rem; object-fit: cover; }
+
+/* Formularios */
+form, .resumen, #revision, #filtros { max-width: 34rem; }
+.campo { margin-bottom: 1.1rem; }
+.campo label { display: block; font-weight: 600; }
+.ayuda { margin: .1rem 0 .35rem; }
+input, select, textarea { width: 100%; min-height: 2.75rem; padding: .5rem .7rem; font: inherit; color: var(--texto); background: var(--superficie); border: 2px solid var(--borde); border-radius: .4rem; }
+.casilla { display: grid; grid-template-columns: auto 1fr; gap: 0 .75rem; align-items: center; }
+.casilla input { width: 1.6rem; height: 1.6rem; min-height: 0; accent-color: var(--primario); }
+.casilla label { padding-block: .6rem; }
+.casilla .error { grid-column: 1 / -1; }
+[aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
+.casilla [aria-invalid="true"] { outline: 3px solid var(--error); }
+.casilla [aria-invalid="true"]:focus-visible { outline-color: var(--foco); }
+.error { color: var(--error); font-weight: 600; margin: .35rem 0 0; }
+.error::before { content: "⚠ " / ""; }
+.resumen, .aviso { background: var(--fondo-aviso); border: 3px solid var(--error); border-radius: .5rem; padding: .25rem 1rem; margin-bottom: 1.5rem; }
+.resumen h2 { border: 0; font-size: 1.2rem; }
+.resumen a { color: var(--texto); display: inline-block; padding-block: .3rem; }
+.exito { color: var(--exito); font-weight: 700; font-size: 1.15rem; }
+.exito:not(:empty) { border: 3px solid var(--exito); border-radius: .5rem; padding: 1rem; max-width: 34rem; background: var(--superficie); }
+dt { font-weight: 700; }
+dd { margin: 0 0 .6rem; overflow-wrap: anywhere; }
+
+.pie { margin-top: 2.5rem; padding-block: 1rem; background: var(--superficie); border-top: 4px solid var(--primario); overflow-wrap: anywhere; }
+.pie ul { list-style: none; padding: 0; }
+.pie li a { display: inline-block; padding-block: .25rem; }
+
+/* Teléfonos: el menú se pliega solo si JavaScript está activo */
+@media (max-width: 42rem) {
+  nav { width: 100%; }
+  .con-js nav { display: none; }
+  .con-js nav.abierto { display: block; }
+  nav ul { flex-direction: column; }
+}
+@media (min-width: 42.01rem) { #boton-menu { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
